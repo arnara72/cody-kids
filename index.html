@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Impara a Leggere e Scrivere con Cody</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      background: #0f172a;
+      color: #ffffff;
+      font-family: "Verdana", "Segoe UI", sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 14px;
+      user-select: none;
+    }
+    #top-bar {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .pill-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .btn-mode, .btn-level {
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 2px solid #334155;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-mode.active {
+      background: #1e73be;
+      color: #ffffff;
+      border-color: #38bdf8;
+    }
+    .btn-level.active {
+      background: #e67e22;
+      color: #ffffff;
+      border-color: #f59e0b;
+    }
+    #score-badge {
+      background: #1e293b;
+      border: 2px solid #f59e0b;
+      color: #fbbf24;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 15px;
+    }
+    #cody-header {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(30, 41, 59, 0.85);
+      border: 2px solid #1e73be;
+      border-radius: 20px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+    #cody-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: #0f172a;
+      border: 3px solid #38bdf8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      flex-shrink: 0;
+      animation: float 2.5s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    #cody-msg {
+      flex: 1;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: 0.5px;
+    }
+    #btn-listen {
+      background: #38bdf8;
+      color: #0f172a;
+      border: none;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.35);
+    }
+    #btn-listen:active { transform: scale(0.95); }
+    #game-card {
+      width: 100%;
+      max-width: 680px;
+      background: #1e293b;
+      border-radius: 24px;
+      padding: 20px;
+      border: 2px solid #334155;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+    #word-picture {
+      font-size: 74px;
+      line-height: 1;
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.4));
+    }
+    #answer-slots {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      min-height: 58px;
+    }
+    .slot {
+      min-width: 68px;
+      height: 56px;
+      padding: 0 14px;
+      background: #0f172a;
+      border: 3px dashed #38bdf8;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: 800;
+      color: #38bdf8;
+      letter-spacing: 2px;
+    }
+    .slot.filled {
+      border-style: solid;
+      background: #1e73be;
+      color: #ffffff;
+    }
+    .slot.correct {
+      background: #16a34a;
+      border-color: #4ade80;
+    }
+    #syllable-pool {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .tile {
+      background: #e67e22;
+      color: #ffffff;
+      border: none;
+      border-bottom: 4px solid #b45309;
+      border-radius: 16px;
+      padding: 12px 22px;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      cursor: pointer;
+      transition: transform 0.12s, opacity 0.2s;
+    }
+    .tile:active { transform: translateY(3px); }
+    .tile.used {
+      opacity: 0.25;
+      pointer-events: none;
+    }
+    #dictation-box {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+    }
+    #dictation-input {
+      width: 100%;
+      max-width: 340px;
+      padding: 12px 16px;
+      font-size: 26px;
+      font-weight: 800;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      border-radius: 16px;
+      border: 3px solid #38bdf8;
+      background: #0f172a;
+      color: #ffffff;
+      outline: none;
+    }
+    .action-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .btn-action {
+      background: #334155;
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-check {
+      background: #16a34a;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <div id="top-bar">
+    <div class="pill-group">
+      <button class="btn-mode active" data-mode="sillabe">🧩 SILLABE</button>
+      <button class="btn-mode" data-mode="dettato">✍️ DETTATO</button>
+    </div>
+    <div class="pill-group">
+      <button class="btn-level active" data-level="1">⭐ FACILE</button>
+      <button class="btn-level" data-level="2">⭐⭐ MEDIO</button>
+      <button class="btn-level" data-level="3">⭐⭐⭐ SUONI SPECIALI</button>
+    </div>
+    <div id="score-badge">🏆 <span id="stars">0</span></div>
+  </div>
+
+  <div id="cody-header">
+    <div id="cody-avatar">🤖</div>
+    <div id="cody-msg">CIAO! PREMI ASCOLTA E COMPONI LA PAROLA!</div>
+    <button id="btn-listen" type="button">🔊 ASCOLTA</button>
+  </div>
+
+  <div id="game-card">
+    <div id="word-picture">🍎</div>
+    <div id="answer-slots"></div>
+    <div id="syllable-pool"></div>
+
+    <div id="dictation-box">
+      <input id="dictation-input" type="text" placeholder="SCRIVI QUI..." autocomplete="off">
+      <div class="action-row">
+        <button id="btn-check-dictation" class="btn-action btn-check" type="button">✅ CONTROLLA</button>
+      </div>
+    </div>
+
+    <div class="action-row">
+      <button id="btn-reset" class="btn-action" type="button">🔄 RIPROVA PAROLA</button>
+      <button id="btn-next" class="btn-action" type="button">➡️ PROSSIMA</button>
+    </div>
+  </div>
+  <script>
+    const parolePerLivello = {
+      1: [
+        { parola: "MELA", sillabe: ["ME", "LA"], emoji: "🍎" },
+        { parola: "SOLE", sillabe: ["SO", "LE"], emoji: "☀️" },
+        { parola: "CANE", sillabe: ["CA", "NE"], emoji: "🐶" },
+        { parola: "LUNA", sillabe: ["LU", "NA"], emoji: "🌙" },
+        { parola: "CASA", sillabe: ["CA", "SA"], emoji: "🏠" },
+        { parola: "PANE", sillabe: ["PA", "NE"], emoji: "🍞" },
+        { parola: "RANA", sillabe: ["RA", "NA"], emoji: "🐸" },
+        { parola: "MARE", sillabe: ["MA", "RE"], emoji: "🌊" }
+      ],
+      2: [
+        { parola: "BANANA", sillabe: ["BA", "NA", "NA"], emoji: "🍌" },
+        { parola: "MATITA", sillabe: ["MA", "TI", "TA"], emoji: "✏️" },
+        { parola: "BALENA", sillabe: ["BA", "LE", "NA"], emoji: "🐋" },
+        { parola: "CAROTA", sillabe: ["CA", "RO", "TA"], emoji: "🥕" },
+        { parola: "NUVOLA", sillabe: ["NU", "VO", "LA"], emoji: "☁️" },
+        { parola: "TARTARUGA", sillabe: ["TAR", "TA", "RU", "GA"], emoji: "🐢" }
+      ],
+      3: [
+        { parola: "CONIGLIO", sillabe: ["CO", "NI", "GLIO"], emoji: "🐰" },
+        { parola: "RAGNO", sillabe: ["RA", "GNO"], emoji: "🕷️" },
+        { parola: "PESCE", sillabe: ["PE", "SCE"], emoji: "🐟" },
+        { parola: "CHIAVE", sillabe: ["CHIA", "VE"], emoji: "🔑" },
+        { parola: "FOGLIA", sillabe: ["FO", "GLIA"], emoji: "🍃" },
+        { parola: "GIRAFFA", sillabe: ["GI", "RAF", "FA"], emoji: "🦒" }
+      ]
+    };
+
+    let livello = 1;
+    let modalita = "sillabe";
+    let indice = 0;
+    let selezioneCorrente = [];
+    let stelle = 0;
+
+    const msgEl = document.getElementById("cody-msg");
+    const picEl = document.getElementById("word-picture");
+    const slotsEl = document.getElementById("answer-slots");
+    const poolEl = document.getElementById("syllable-pool");
+    const dictBox = document.getElementById("dictation-box");
+    const dictInput = document.getElementById("dictation-input");
+    const starsEl = document.getElementById("stars");
+
+    function parla(testo) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(testo.toLowerCase());
+      u.lang = "it-IT";
+      u.rate = 0.85;
+      u.pitch = 1.15;
+      const voci = window.speechSynthesis.getVoices();
+      const vociIta = voci.filter(v => v.lang && v.lang.toLowerCase().startsWith("it"));
+      const vIta = vociIta.find(v => /elsa|alice|isabella|federica|google italiano|female|donna/i.test(v.name)) || vociIta[0];
+      if (vIta) u.voice = vIta;
+      window.speechSynthesis.speak(u);
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    function mescola(array) {
+      const copia = [...array];
+      for (let i = copia.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copia[i], copia[j]] = [copia[j], copia[i]];
+      }
+      return copia;
+    }
+
+    function caricaParola(leggiSubito = false) {
+      const lista = parolePerLivello[livello];
+      const corrente = lista[indice % lista.length];
+      selezioneCorrente = [];
+      picEl.textContent = corrente.emoji;
+      dictInput.value = "";
+
+      if (modalita === "sillabe") {
+        slotsEl.style.display = "flex";
+        poolEl.style.display = "flex";
+        dictBox.style.display = "none";
+        msgEl.textContent = "TOCCA LE SILLABE NELL'ORDINE GIUSTO!";
+
+        slotsEl.innerHTML = "";
+        corrente.sillabe.forEach(() => {
+          const s = document.createElement("div");
+          s.className = "slot";
+          s.textContent = "?";
+          slotsEl.appendChild(s);
+        });
+
+        poolEl.innerHTML = "";
+        const mescolate = mescola(corrente.sillabe);
+        mescolate.forEach((sil) => {
+          const btn = document.createElement("button");
+          btn.className = "tile";
+          btn.type = "button";
+          btn.textContent = sil;
+          btn.addEventListener("click", () => scegliSillaba(sil, btn, corrente));
+          poolEl.appendChild(btn);
+        });
+      } else {
+        slotsEl.style.display = "none";
+        poolEl.style.display = "none";
+        dictBox.style.display = "flex";
+        msgEl.textContent = "ASCOLTA BENE E SCRIVI LA PAROLA!";
+        dictInput.focus();
+      }
+
+      if (leggiSubito) {
+        parla("Scrivi la parola: " + corrente.parola);
+      }
+    }
+
+    function scegliSillaba(sil, btn, corrente) {
+      if (selezioneCorrente.length >= corrente.sillabe.length) return;
+      parla(sil);
+      btn.classList.add("used");
+      const pos = selezioneCorrente.length;
+      selezioneCorrente.push(sil);
+
+      const slots = slotsEl.querySelectorAll(".slot");
+      slots[pos].textContent = sil;
+      slots[pos].classList.add("filled");
+
+      if (selezioneCorrente.length === corrente.sillabe.length) {
+        const composta = selezioneCorrente.join("");
+        if (composta === corrente.parola) {
+          slots.forEach(s => s.classList.add("correct"));
+          stelle++;
+          starsEl.textContent = stelle;
+          msgEl.textContent = "BRAVISSIMO! HAI SCRITTO " + corrente.parola + "! 🎉";
+          setTimeout(() => parla("Bravissimo! Hai scritto " + corrente.parola), 450);
+          setTimeout(() => {
+            indice++;
+            caricaParola(true);
+          }, 2400);
+        } else {
+          msgEl.textContent = "QUASI! RIPROVA QUESTA PAROLA 💪";
+          setTimeout(() => parla("Quasi! Riprova a comporre " + corrente.parola), 450);
+          setTimeout(() => caricaParola(false), 1600);
+        }
+      }
+    }
+
+    document.getElementById("btn-check-dictation").addEventListener("click", () => {
+      const lista = parolePerLivello[livello];
+      const corrente = lista[indice % lista.length];
+      const scritta = dictInput.value.trim().toUpperCase();
+      if (!scritta) return;
+
+      if (scritta === corrente.parola) {
+        stelle++;
+        starsEl.textContent = stelle;
+        msgEl.textContent = "PERFETTO! HAI SCRITTO " + corrente.parola + "! ⭐";
+        parla("Perfetto! Hai scritto " + corrente.parola);
+        setTimeout(() => {
+          indice++;
+          caricaParola(true);
+        }, 2300);
+      } else {
+        msgEl.textContent = "CONTROLLA BENE LE LETTERE E RIPROVA! ✍️";
+        parla("Controlla bene le lettere e riprova la parola " + corrente.parola);
+      }
+    });
+
+    dictInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        document.getElementById("btn-check-dictation").click();
+      }
+    });
+
+    document.getElementById("btn-listen").addEventListener("click", () => {
+      const lista = parolePerLivello[livello];
+      const corrente = lista[indice % lista.length];
+      parla(corrente.parola);
+    });
+
+    document.getElementById("btn-reset").addEventListener("click", () => caricaParola(true));
+    document.getElementById("btn-next").addEventListener("click", () => {
+      indice++;
+      caricaParola(true);
+    });
+
+    document.querySelectorAll(".btn-mode").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".btn-mode").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        modalita = btn.dataset.mode;
+        caricaParola(true);
+      });
+    });
+
+    document.querySelectorAll(".btn-level").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".btn-level").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        livello = parseInt(btn.dataset.level, 10);
+        indice = 0;
+        caricaParola(true);
+      });
+    });
+
+    caricaParola(false);
+  </script>
+</body>
+</html>

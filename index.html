@@ -3,229 +3,96 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Impara a Leggere e Scrivere con Cody</title>
+  <title>Componi le Parole e Dettato con Cody</title>
   <style>
     * { box-sizing: border-box; }
     html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      min-height: 100%;
-      background: #0f172a;
-      color: #ffffff;
+      margin: 0; padding: 0; width: 100%; min-height: 100%;
+      background: #0f172a; color: #ffffff;
       font-family: "Verdana", "Segoe UI", sans-serif;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      padding: 12px;
-      user-select: none;
+      display: flex; flex-direction: column; align-items: center;
+      padding: 12px; user-select: none;
     }
     #top-bar {
-      width: 100%;
-      max-width: 680px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
+      width: 100%; max-width: 720px; display: flex; flex-wrap: wrap;
+      justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px;
     }
-    .pill-group {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
+    .pill-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    .btn-mode, .btn-lvl {
+      background: #1e293b; color: #cbd5e1; border: 2px solid #334155;
+      border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
-    .btn-mode, .btn-level {
-      background: #1e293b;
-      color: #cbd5e1;
-      border: 2px solid #334155;
-      border-radius: 999px;
-      padding: 6px 13px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .btn-mode.active {
-      background: #1e73be;
-      color: #ffffff;
-      border-color: #38bdf8;
-    }
-    .btn-level.active {
-      background: #e67e22;
-      color: #ffffff;
-      border-color: #f59e0b;
-    }
+    .btn-mode.active { background: #1e73be; color: #ffffff; border-color: #38bdf8; }
+    .btn-lvl.active { background: #e67e22; color: #ffffff; border-color: #fbbf24; }
     #score-badge {
-      background: #1e293b;
-      border: 2px solid #f59e0b;
-      color: #fbbf24;
-      padding: 5px 13px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 14px;
+      background: #1e293b; border: 2px solid #f59e0b; color: #fbbf24;
+      padding: 5px 12px; border-radius: 999px; font-weight: 800; font-size: 13px;
     }
     #cody-header {
-      width: 100%;
-      max-width: 680px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      background: rgba(30, 41, 59, 0.9);
-      border: 2px solid #1e73be;
-      border-radius: 20px;
-      padding: 8px 14px;
-      margin-bottom: 12px;
+      width: 100%; max-width: 720px; display: flex; align-items: center; gap: 12px;
+      background: rgba(30, 41, 59, 0.92); border: 2px solid #1e73be;
+      border-radius: 20px; padding: 8px 14px; margin-bottom: 12px;
     }
     #cody-3d-box {
-      width: 82px;
-      height: 82px;
-      border-radius: 16px;
-      background: #0b1120;
-      border: 2px solid #38bdf8;
-      overflow: hidden;
-      flex-shrink: 0;
+      width: 74px; height: 74px; border-radius: 16px; background: #0b1120;
+      border: 2px solid #38bdf8; overflow: hidden; flex-shrink: 0;
     }
-    #cody-3d-box canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-    #cody-msg {
-      flex: 1;
-      font-size: 16px;
-      font-weight: 700;
-      line-height: 1.35;
-      letter-spacing: 0.4px;
-    }
+    #cody-msg { flex: 1; font-size: 15px; font-weight: 700; line-height: 1.35; }
     #btn-listen {
-      background: #38bdf8;
-      color: #0f172a;
-      border: none;
-      border-radius: 14px;
-      padding: 10px 14px;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-      flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.35);
+      background: #38bdf8; color: #0f172a; border: none; border-radius: 14px;
+      padding: 9px 13px; font-size: 13px; font-weight: 800; cursor: pointer; flex-shrink: 0;
     }
-    #btn-listen:active { transform: scale(0.95); }
-    #game-card {
-      width: 100%;
-      max-width: 680px;
-      background: #1e293b;
-      border-radius: 24px;
-      padding: 16px;
-      border: 2px solid #334155;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
+    #word-card {
+      width: 100%; max-width: 720px; background: #1e293b; border-radius: 24px;
+      padding: 18px; border: 2px solid #334155;
+      display: flex; flex-direction: column; align-items: center; gap: 16px;
     }
-    #word-picture {
-      font-size: 66px;
-      line-height: 1;
+    #word-emoji {
+      font-size: 72px; line-height: 1.1;
       filter: drop-shadow(0 6px 12px rgba(0,0,0,0.4));
     }
-    #answer-slots {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: center;
-      min-height: 54px;
+    #slots-row {
+      display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
     }
-    .slot {
-      min-width: 64px;
-      height: 52px;
-      padding: 0 14px;
-      background: #0f172a;
-      border: 3px dashed #38bdf8;
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      font-weight: 800;
-      color: #38bdf8;
-      letter-spacing: 2px;
+    .syl-slot {
+      min-width: 68px; height: 54px; background: #0f172a;
+      border: 3px dashed #38bdf8; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; font-weight: 800; color: #38bdf8; padding: 0 12px;
     }
-    .slot.filled {
-      border-style: solid;
-      background: #1e73be;
-      color: #ffffff;
+    .syl-slot.filled { border-style: solid; color: #ffffff; }
+    .syl-slot.correct { background: #16a34a; border-color: #4ade80; border-style: solid; }
+    .syl-slot.wrong { background: #dc2626; border-color: #f87171; border-style: solid; }
+    #tiles-row {
+      display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;
     }
-    .slot.correct {
-      background: #16a34a;
-      border-color: #4ade80;
+    .syl-tile {
+      background: #e67e22; color: #ffffff; border: none;
+      border-bottom: 5px solid #b45309; border-radius: 16px;
+      padding: 12px 20px; font-size: 24px; font-weight: 800;
+      cursor: pointer; transition: transform 0.12s, opacity 0.2s;
     }
-    #syllable-pool {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      justify-content: center;
+    .syl-tile:active { transform: translateY(3px); }
+    .syl-tile.used { opacity: 0.28; pointer-events: none; }
+    #dict-area {
+      display: none; flex-direction: column; align-items: center; gap: 12px; width: 100%;
     }
-    .tile {
-      background: #e67e22;
-      color: #ffffff;
-      border: none;
-      border-bottom: 4px solid #b45309;
-      border-radius: 16px;
-      padding: 11px 20px;
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: 2px;
-      cursor: pointer;
-      transition: transform 0.12s, opacity 0.2s;
+    #dict-input {
+      width: 100%; max-width: 340px; padding: 12px 16px; font-size: 24px;
+      font-weight: 800; text-align: center; text-transform: uppercase;
+      border-radius: 14px; border: 3px solid #38bdf8; background: #0f172a;
+      color: #ffffff; outline: none; letter-spacing: 2px;
     }
-    .tile:active { transform: translateY(3px); }
-    .tile.used {
-      opacity: 0.25;
-      pointer-events: none;
+    #btn-check-dict {
+      background: #16a34a; color: #ffffff; border: none; border-bottom: 4px solid #15803d;
+      border-radius: 14px; padding: 10px 22px; font-size: 16px; font-weight: 800; cursor: pointer;
     }
-    #dictation-box {
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      width: 100%;
+    #action-row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+    .btn-act {
+      background: #334155; color: #ffffff; border: none; border-radius: 12px;
+      padding: 9px 15px; font-size: 13px; font-weight: 800; cursor: pointer;
     }
-    #dictation-input {
-      width: 100%;
-      max-width: 340px;
-      padding: 10px 14px;
-      font-size: 24px;
-      font-weight: 800;
-      text-align: center;
-      text-transform: uppercase;
-      letter-spacing: 4px;
-      border-radius: 16px;
-      border: 3px solid #38bdf8;
-      background: #0f172a;
-      color: #ffffff;
-      outline: none;
-    }
-    .action-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-    .btn-action {
-      background: #334155;
-      color: #ffffff;
-      border: none;
-      border-radius: 12px;
-      padding: 9px 16px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-check {
-      background: #16a34a;
-      color: #ffffff;
-    }
+    .btn-next { background: #1e73be; }
   </style>
 </head>
 <body>
@@ -235,229 +102,223 @@
       <button class="btn-mode" data-mode="dettato">✍️ DETTATO</button>
     </div>
     <div class="pill-group">
-      <button class="btn-level active" data-level="1">⭐ FACILE</button>
-      <button class="btn-level" data-level="2">⭐⭐ MEDIO</button>
-      <button class="btn-level" data-level="3">⭐⭐⭐ SUONI SPECIALI</button>
+      <button class="btn-lvl active" data-lvl="1">⭐ FACILE</button>
+      <button class="btn-lvl" data-lvl="2">⭐⭐ MEDIO</button>
+      <button class="btn-lvl" data-lvl="3">⭐⭐⭐ SUONI SPECIALI</button>
     </div>
     <div id="score-badge">🏆 <span id="stars">0</span></div>
   </div>
 
   <div id="cody-header">
     <div id="cody-3d-box"></div>
-    <div id="cody-msg">CIAO! PREMI ASCOLTA E COMPONI LA PAROLA!</div>
+    <div id="cody-msg">TOCCA LE SILLABE NELL'ORDINE GIUSTO!</div>
     <button id="btn-listen" type="button">🔊 ASCOLTA</button>
   </div>
 
-  <div id="game-card">
-    <div id="word-picture">🍎</div>
-    <div id="answer-slots"></div>
-    <div id="syllable-pool"></div>
-
-    <div id="dictation-box">
-      <input id="dictation-input" type="text" placeholder="SCRIVI QUI..." autocomplete="off">
-      <div class="action-row">
-        <button id="btn-check-dictation" class="btn-action btn-check" type="button">✅ CONTROLLA</button>
-      </div>
+  <div id="word-card">
+    <div id="word-emoji">🌙</div>
+    <div id="slots-row"></div>
+    <div id="tiles-row"></div>
+    <div id="dict-area">
+      <input id="dict-input" type="text" placeholder="SCRIVI QUI..." autocomplete="off" />
+      <button id="btn-check-dict" type="button">✅ CONTROLLA PAROLA</button>
     </div>
-
-    <div class="action-row">
-      <button id="btn-reset" class="btn-action" type="button">🔄 RIPROVA PAROLA</button>
-      <button id="btn-next" class="btn-action" type="button">➡️ PROSSIMA</button>
+    <div id="action-row">
+      <button id="btn-retry" class="btn-act" type="button">🔄 RIPROVA PAROLA</button>
+      <button id="btn-next" class="btn-act btn-next" type="button">➡️ PROSSIMA</button>
     </div>
   </div>
   <script>
-    const parolePerLivello = {
+    const paroleLivelli = {
       1: [
-        { parola: "MELA", sillabe: ["ME", "LA"], emoji: "🍎" },
-        { parola: "SOLE", sillabe: ["SO", "LE"], emoji: "☀️" },
-        { parola: "CANE", sillabe: ["CA", "NE"], emoji: "🐶" },
-        { parola: "LUNA", sillabe: ["LU", "NA"], emoji: "🌙" },
-        { parola: "CASA", sillabe: ["CA", "SA"], emoji: "🏠" },
-        { parola: "PANE", sillabe: ["PA", "NE"], emoji: "🍞" },
-        { parola: "RANA", sillabe: ["RA", "NA"], emoji: "🐸" },
-        { parola: "MARE", sillabe: ["MA", "RE"], emoji: "🌊" }
+        { parola: "LUNA", sillabe: new Array("LU", "NA"), emoji: "🌙", voce: "Luna" },
+        { parola: "MELA", sillabe: new Array("ME", "LA"), emoji: "🍎", voce: "Mela" },
+        { parola: "SOLE", sillabe: new Array("SO", "LE"), emoji: "☀️", voce: "Sole" },
+        { parola: "CANE", sillabe: new Array("CA", "NE"), emoji: "🐶", voce: "Cane" },
+        { parola: "RANA", sillabe: new Array("RA", "NA"), emoji: "🐸", voce: "Rana" },
+        { parola: "PERA", sillabe: new Array("PE", "RA"), emoji: "🍐", voce: "Pera" },
+        { parola: "NAVE", sillabe: new Array("NA", "VE"), emoji: "⛵", voce: "Nave" },
+        { parola: "TOPO", sillabe: new Array("TO", "PO"), emoji: "🐭", voce: "Topo" }
       ],
       2: [
-        { parola: "BANANA", sillabe: ["BA", "NA", "NA"], emoji: "🍌" },
-        { parola: "MATITA", sillabe: ["MA", "TI", "TA"], emoji: "✏️" },
-        { parola: "BALENA", sillabe: ["BA", "LE", "NA"], emoji: "🐋" },
-        { parola: "CAROTA", sillabe: ["CA", "RO", "TA"], emoji: "🥕" },
-        { parola: "NUVOLA", sillabe: ["NU", "VO", "LA"], emoji: "☁️" },
-        { parola: "TARTARUGA", sillabe: ["TAR", "TA", "RU", "GA"], emoji: "🐢" }
+        { parola: "MATITA", sillabe: new Array("MA", "TI", "TA"), emoji: "✏️", voce: "Matita" },
+        { parola: "BANANA", sillabe: new Array("BA", "NA", "NA"), emoji: "🍌", voce: "Banana" },
+        { parola: "LIMONE", sillabe: new Array("LI", "MO", "NE"), emoji: "🍋", voce: "Limone" },
+        { parola: "BALENA", sillabe: new Array("BA", "LE", "NA"), emoji: "🐋", voce: "Balena" },
+        { parola: "CAROTA", sillabe: new Array("CA", "RO", "TA"), emoji: "🥕", voce: "Carota" },
+        { parola: "TAVOLO", sillabe: new Array("TA", "VO", "LO"), emoji: "🪑", voce: "Tavolo" },
+        { parola: "GELATO", sillabe: new Array("GE", "LA", "TO"), emoji: "🍦", voce: "Gelato" }
       ],
       3: [
-        { parola: "CONIGLIO", sillabe: ["CO", "NI", "GLIO"], emoji: "🐰" },
-        { parola: "RAGNO", sillabe: ["RA", "GNO"], emoji: "🕷️" },
-        { parola: "PESCE", sillabe: ["PE", "SCE"], emoji: "🐟" },
-        { parola: "CHIAVE", sillabe: ["CHIA", "VE"], emoji: "🔑" },
-        { parola: "FOGLIA", sillabe: ["FO", "GLIA"], emoji: "🍃" },
-        { parola: "GIRAFFA", sillabe: ["GI", "RAF", "FA"], emoji: "🦒" }
+        { parola: "CONIGLIO", sillabe: new Array("CO", "NI", "GLIO"), emoji: "🐰", voce: "Coniglio" },
+        { parola: "RAGNO", sillabe: new Array("RA", "GNO"), emoji: "🕷️", voce: "Ragno" },
+        { parola: "PESCE", sillabe: new Array("PE", "SCE"), emoji: "🐟", voce: "Pesce" },
+        { parola: "CHIAVE", sillabe: new Array("CHIA", "VE"), emoji: "🔑", voce: "Chiave" },
+        { parola: "FOGLIA", sillabe: new Array("FO", "GLIA"), emoji: "🍃", voce: "Foglia" },
+        { parola: "STELLA", sillabe: new Array("STEL", "LA"), emoji: "⭐", voce: "Stella" },
+        { parola: "FARFALLA", sillabe: new Array("FAR", "FAL", "LA"), emoji: "🦋", voce: "Farfalla" }
       ]
     };
 
-    let livello = 1;
     let modalita = "sillabe";
+    let livello = 1;
     let indice = 0;
-    let selezioneCorrente = [];
+    let scelteUtente = new Array();
     let stelle = 0;
+    let bloccato = false;
     let staParlando = false;
     let esulta = false;
 
+    const emojiEl = document.getElementById("word-emoji");
+    const slotsEl = document.getElementById("slots-row");
+    const tilesEl = document.getElementById("tiles-row");
+    const dictArea = document.getElementById("dict-area");
+    const dictInput = document.getElementById("dict-input");
     const msgEl = document.getElementById("cody-msg");
-    const picEl = document.getElementById("word-picture");
-    const slotsEl = document.getElementById("answer-slots");
-    const poolEl = document.getElementById("syllable-pool");
-    const dictBox = document.getElementById("dictation-box");
-    const dictInput = document.getElementById("dictation-input");
     const starsEl = document.getElementById("stars");
 
     function parla(testo) {
       if (!('speechSynthesis' in window)) return;
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(testo.toLowerCase());
-      u.lang = "it-IT";
-      u.rate = 0.85;
-      u.pitch = 1.15;
-      const voci = window.speechSynthesis.getVoices();
-      const vociIta = voci.filter(v => v.lang && v.lang.toLowerCase().startsWith("it"));
-      const vIta = vociIta.find(v => /elsa|alice|isabella|federica|google italiano|female|donna/i.test(v.name)) || vociIta[0];
-      if (vIta) u.voice = vIta;
-      u.onstart = () => { staParlando = true; };
-      u.onend = () => { staParlando = false; };
-      u.onerror = () => { staParlando = false; };
-      window.speechSynthesis.speak(u);
+      const avvia = () => {
+        const u = new SpeechSynthesisUtterance(testo.toLowerCase());
+        window.utteranceCorrente = u;
+        u.lang = "it-IT";
+        u.rate = 0.85;
+        u.pitch = 1.12;
+        const voci = window.speechSynthesis.getVoices();
+        const vociIta = voci.filter(v => v.lang && v.lang.toLowerCase().startsWith("it"));
+        const vIta = vociIta.find(v => /elsa|alice|isabella|federica|google italiano|female|donna/i.test(v.name)) || vociIta[0];
+        if (vIta) u.voice = vIta;
+        u.onstart = () => { staParlando = true; };
+        u.onend = () => { staParlando = false; };
+        u.onerror = () => { staParlando = false; };
+        window.speechSynthesis.speak(u);
+      };
+
+      if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+        window.speechSynthesis.cancel();
+        setTimeout(avvia, 90);
+      } else {
+        avvia();
+      }
     }
 
     if ('speechSynthesis' in window) {
       window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
     }
 
-    function festeggia() {
-      esulta = true;
-      setTimeout(() => { esulta = false; }, 1800);
+    function getCorrente() {
+      const lista = paroleLivelli[livello];
+      return lista[indice % lista.length];
     }
 
-    function mescola(array) {
-      const copia = [...array];
-      for (let i = copia.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copia[i], copia[j]] = [copia[j], copia[i]];
-      }
-      return copia;
-    }
-
-    function caricaParola(leggiSubito = false) {
-      const lista = parolePerLivello[livello];
-      const corrente = lista[indice % lista.length];
-      selezioneCorrente = [];
-      picEl.textContent = corrente.emoji;
-      dictInput.value = "";
+    function caricaParola(parlaSubito = false) {
+      bloccato = false;
+      scelteUtente = new Array();
+      const item = getCorrente();
+      emojiEl.textContent = item.emoji;
 
       if (modalita === "sillabe") {
         slotsEl.style.display = "flex";
-        poolEl.style.display = "flex";
-        dictBox.style.display = "none";
+        tilesEl.style.display = "flex";
+        dictArea.style.display = "none";
         msgEl.textContent = "TOCCA LE SILLABE NELL'ORDINE GIUSTO!";
 
         slotsEl.innerHTML = "";
-        corrente.sillabe.forEach(() => {
+        item.sillabe.forEach(() => {
           const s = document.createElement("div");
-          s.className = "slot";
+          s.className = "syl-slot";
           s.textContent = "?";
           slotsEl.appendChild(s);
         });
 
-        poolEl.innerHTML = "";
-        const mescolate = mescola(corrente.sillabe);
-        mescolate.forEach((sil) => {
+        tilesEl.innerHTML = "";
+        const mescolate = [...item.sillabe].sort(() => Math.random() - 0.5);
+        mescolate.forEach((sil, idx) => {
           const btn = document.createElement("button");
-          btn.className = "tile";
           btn.type = "button";
+          btn.className = "syl-tile";
           btn.textContent = sil;
-          btn.addEventListener("click", () => scegliSillaba(sil, btn, corrente));
-          poolEl.appendChild(btn);
+          btn.dataset.idx = idx;
+          btn.addEventListener("click", () => scegliSillaba(sil, btn, item));
+          tilesEl.appendChild(btn);
         });
       } else {
         slotsEl.style.display = "none";
-        poolEl.style.display = "none";
-        dictBox.style.display = "flex";
-        msgEl.textContent = "ASCOLTA BENE E SCRIVI LA PAROLA!";
-        dictInput.focus();
+        tilesEl.style.display = "none";
+        dictArea.style.display = "flex";
+        dictInput.value = "";
+        msgEl.textContent = "ASCOLTA LA PAROLA E SCRIVILA QUI SOTTO!";
       }
 
-      if (leggiSubito) {
-        parla("Scrivi la parola: " + corrente.parola);
-      }
+      if (parlaSubito) parla(item.voce);
     }
 
-    function scegliSillaba(sil, btn, corrente) {
-      if (selezioneCorrente.length >= corrente.sillabe.length) return;
-      parla(sil);
+    function scegliSillaba(sil, btn, item) {
+      if (bloccato || scelteUtente.length >= item.sillabe.length) return;
+      const pos = scelteUtente.length;
+      scelteUtente.push(sil);
       btn.classList.add("used");
-      const pos = selezioneCorrente.length;
-      selezioneCorrente.push(sil);
 
-      const slots = slotsEl.querySelectorAll(".slot");
-      slots[pos].textContent = sil;
-      slots[pos].classList.add("filled");
+      const slot = slotsEl.children[pos];
+      slot.textContent = sil;
+      slot.classList.add("filled");
 
-      if (selezioneCorrente.length === corrente.sillabe.length) {
-        const composta = selezioneCorrente.join("");
-        if (composta === corrente.parola) {
-          slots.forEach(s => s.classList.add("correct"));
+      if (scelteUtente.length === item.sillabe.length) {
+        const composta = scelteUtente.join("");
+        if (composta === item.parola) {
+          bloccato = true;
+          Array.from(slotsEl.children).forEach(s => s.classList.add("correct"));
           stelle++;
           starsEl.textContent = stelle;
-          festeggia();
-          msgEl.textContent = "BRAVISSIMO! HAI SCRITTO " + corrente.parola + "! 🎉";
-          setTimeout(() => parla("Bravissimo! Hai scritto " + corrente.parola), 450);
+          esulta = true;
+          setTimeout(() => { esulta = false; }, 1800);
+          msgEl.textContent = "BRAVISSIMO! " + item.parola + "! 🎉";
+          parla("Bravissimo!");
           setTimeout(() => {
             indice++;
             caricaParola(true);
-          }, 2400);
+          }, 3200);
         } else {
-          msgEl.textContent = "QUASI! RIPROVA QUESTA PAROLA 💪";
-          setTimeout(() => parla("Quasi! Riprova a comporre " + corrente.parola), 450);
+          Array.from(slotsEl.children).forEach(s => s.classList.add("wrong"));
+          msgEl.textContent = "NON È " + composta + ", RIPROVA! 💪";
+          parla("Riprova!");
           setTimeout(() => caricaParola(false), 1600);
         }
       }
     }
 
-    document.getElementById("btn-check-dictation").addEventListener("click", () => {
-      const lista = parolePerLivello[livello];
-      const corrente = lista[indice % lista.length];
-      const scritta = dictInput.value.trim().toUpperCase();
-      if (!scritta) return;
+    function verificaDettato() {
+      if (bloccato) return;
+      const item = getCorrente();
+      const risposta = dictInput.value.trim().toUpperCase();
+      if (!risposta) return;
 
-      if (scritta === corrente.parola) {
+      if (risposta === item.parola) {
+        bloccato = true;
         stelle++;
         starsEl.textContent = stelle;
-        festeggia();
-        msgEl.textContent = "PERFETTO! HAI SCRITTO " + corrente.parola + "! ⭐";
-        parla("Perfetto! Hai scritto " + corrente.parola);
+        esulta = true;
+        setTimeout(() => { esulta = false; }, 1800);
+        msgEl.textContent = "PERFETTO! HAI SCRITTO " + item.parola + "! 🎉";
+        parla("Bravissimo!");
         setTimeout(() => {
           indice++;
           caricaParola(true);
-        }, 2300);
+        }, 3200);
       } else {
-        msgEl.textContent = "CONTROLLA BENE LE LETTERE E RIPROVA! ✍️";
-        parla("Controlla bene le lettere e riprova la parola " + corrente.parola);
+        msgEl.textContent = "HAI SCRITTO " + risposta + ", CONTROLLA BENE E RIPROVA! 💪";
+        parla("Riprova!");
       }
-    });
+    }
 
+    document.getElementById("btn-check-dict").addEventListener("click", verificaDettato);
     dictInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        document.getElementById("btn-check-dictation").click();
-      }
+      if (e.key === "Enter") verificaDettato();
     });
 
-    document.getElementById("btn-listen").addEventListener("click", () => {
-      const lista = parolePerLivello[livello];
-      const corrente = lista[indice % lista.length];
-      parla(corrente.parola);
-    });
-
-    document.getElementById("btn-reset").addEventListener("click", () => caricaParola(true));
+    document.getElementById("btn-listen").addEventListener("click", () => parla(getCorrente().voce));
+    document.getElementById("btn-retry").addEventListener("click", () => caricaParola(true));
     document.getElementById("btn-next").addEventListener("click", () => {
       indice++;
       caricaParola(true);
@@ -472,11 +333,11 @@
       });
     });
 
-    document.querySelectorAll(".btn-level").forEach(btn => {
+    document.querySelectorAll(".btn-lvl").forEach(btn => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".btn-level").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".btn-lvl").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
-        livello = parseInt(btn.dataset.level, 10);
+        livello = parseInt(btn.dataset.lvl, 10);
         indice = 0;
         caricaParola(true);
       });
@@ -486,94 +347,65 @@
     function initMiniCody() {
       const box = document.getElementById("cody-3d-box");
       if (!box || !window.THREE) return;
-
       const scene = new THREE.Scene();
       scene.background = new THREE.Color(0x0b1120);
-
       const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 50);
       camera.position.set(0, 0.25, 3.8);
-
       const renderer = new THREE.WebGLRenderer({ antialias: true });
-      renderer.setSize(82, 82);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(74, 74);
       box.appendChild(renderer.domElement);
-
       scene.add(new THREE.AmbientLight(0xffffff, 0.8));
       const keyLight = new THREE.DirectionalLight(0xfff4e6, 2.0);
       keyLight.position.set(3, 5, 4);
       scene.add(keyLight);
-      const rimLight = new THREE.DirectionalLight(0x1e73be, 1.8);
-      rimLight.position.set(-4, 2, -3);
-      scene.add(rimLight);
-
-      const bodyMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.25, metalness: 0.1 });
-      const darkMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.15, metalness: 0.4 });
-      const accentMat = new THREE.MeshStandardMaterial({ color: 0xe67e22, roughness: 0.3, metalness: 0.4 });
+      const bodyMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.25 });
+      const darkMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.15 });
+      const accentMat = new THREE.MeshStandardMaterial({ color: 0xe67e22, roughness: 0.3 });
       const eyeMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
-
       const robot = new THREE.Group();
       scene.add(robot);
-
       const headGroup = new THREE.Group();
       headGroup.position.set(0, 0.25, 0);
       robot.add(headGroup);
-
       const head = new THREE.Mesh(new THREE.SphereGeometry(0.85, 24, 24), bodyMat);
       head.scale.set(1.12, 0.92, 0.96);
       headGroup.add(head);
-
       const visor = new THREE.Mesh(new THREE.SphereGeometry(0.82, 24, 24, -Math.PI * 0.36, Math.PI * 0.72, Math.PI * 0.3, Math.PI * 0.4), darkMat);
       visor.scale.set(1.13, 0.93, 0.98);
       visor.rotation.y = Math.PI * 0.5;
       headGroup.add(visor);
-
       const eyeGeo = new THREE.CapsuleGeometry(0.085, 0.14, 6, 12);
       const leftEye = new THREE.Mesh(eyeGeo, eyeMat);
       leftEye.position.set(-0.26, 0.06, 0.85);
       headGroup.add(leftEye);
-
       const rightEye = new THREE.Mesh(eyeGeo, eyeMat);
       rightEye.position.set(0.26, 0.06, 0.85);
       headGroup.add(rightEye);
-
       const mouth = new THREE.Mesh(new THREE.CapsuleGeometry(0.03, 0.18, 6, 10), eyeMat);
       mouth.rotation.z = Math.PI / 2;
       mouth.position.set(0, -0.16, 0.85);
       headGroup.add(mouth);
-
       const earGeo = new THREE.CylinderGeometry(0.22, 0.22, 0.14, 18);
       earGeo.rotateZ(Math.PI / 2);
       const leftEar = new THREE.Mesh(earGeo, accentMat);
       leftEar.position.set(-0.96, 0, 0);
       headGroup.add(leftEar);
-
       const rightEar = new THREE.Mesh(earGeo, accentMat);
       rightEar.position.set(0.96, 0, 0);
       headGroup.add(rightEar);
-
       const antennaStem = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.04, 0.35, 10), accentMat);
       antennaStem.position.set(0, 0.9, 0);
       headGroup.add(antennaStem);
-
       const antennaBall = new THREE.Mesh(new THREE.SphereGeometry(0.09, 12, 12), eyeMat);
       antennaBall.position.set(0, 1.1, 0);
       headGroup.add(antennaBall);
-
       const clock = new THREE.Clock();
       function animate() {
         requestAnimationFrame(animate);
         const t = clock.getElapsedTime();
-
         robot.position.y = esulta ? Math.abs(Math.sin(t * 10)) * 0.28 : Math.sin(t * 2.5) * 0.06;
         headGroup.rotation.y = esulta ? Math.sin(t * 12) * 0.35 : Math.sin(t * 1.1) * 0.18;
-
-        const blink = t % 4.0;
-        const sy = (blink > 3.85 && blink < 3.96) ? 0.1 : 1;
-        leftEye.scale.y = sy;
-        rightEye.scale.y = sy;
-
         mouth.scale.x = staParlando ? (1 + Math.abs(Math.sin(t * 18)) * 2.2) : 1;
-
         renderer.render(scene, camera);
       }
       animate();
